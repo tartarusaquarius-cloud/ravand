@@ -39,7 +39,7 @@ h1{font-size:2.9rem;font-weight:700;letter-spacing:-.035em;line-height:1.15;whit
 .why{text-align:center;font-size:1.05rem;line-height:1.45;font-weight:600;padding:1rem .4rem 0;text-wrap:balance}.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-around;width:100%;gap:.6rem}.foot>div{text-align:center;font-weight:600}.foot>div b{display:block;font-size:2.6rem;line-height:1.1;font-weight:700}
 /* tracker cards */
 .tr{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;padding-bottom:1.1rem}.tr h2>button{font-weight:700;display:flex;align-items:center;gap:.5rem;padding:.2rem .6rem;margin:-.2rem -.6rem;border-radius:.7rem}.tr h2>button:hover{background:rgba(var(--w),.14)}.tr h2>button:after{content:"";width:.42rem;height:.42rem;border:solid;border-width:0 .14rem .14rem 0;transform:translateY(-.12rem) rotate(45deg);opacity:.75}
-.page>.g:has(>.pop){z-index:20}.gset{padding:.25rem .55rem;margin:-.25rem -.55rem;border-radius:.7rem;white-space:nowrap}.gset:hover{background:rgba(var(--w),.14)}.gset.no{margin:-.3rem 0;box-shadow:inset 0 0 0 1px rgba(var(--w),.4)}.pop.gb>p{text-align:center;width:100%;max-width:none;font-weight:600;margin:.3rem 0 .6rem}.gb .ctl{align-items:center;gap:.4rem;margin-bottom:.6rem}.gb .ctl .rd{width:2.4rem;height:2.4rem;font-size:1.3rem}.gb input{flex:1;min-width:0;width:3rem;height:2.6rem;text-align:center;font-weight:700;font-size:1.15rem;background:rgba(var(--w),.14);border-radius:.7rem}.pop.gb>.btn{text-align:center}.pop{position:absolute;z-index:9;top:3.3rem;inset-inline:.8rem;border-radius:1.1rem;background:var(--sf);padding:.5rem;box-shadow:0 1rem 3rem rgba(var(--sh),.5),inset 0 0 0 1px rgba(var(--w),.14)}.pop>button{display:block;width:100%;text-align:start;padding:.55rem .7rem;border-radius:.7rem;font-weight:600}.pop>button:hover{background:rgba(var(--w),.12)}.pop .gl{display:flex;align-items:center;gap:.35rem;padding:.5rem .7rem .2rem;border-top:1px solid var(--line);margin-top:.3rem;font-weight:600}.pop .gl span{flex:1}.pop .gl input{width:6rem;background:rgba(var(--w),.14);border-radius:.6rem;padding:.25rem .5rem}
+.page>.g:has(>.pop){z-index:20}.gset{padding:.25rem .55rem;margin:-.25rem -.55rem;border-radius:.7rem;white-space:nowrap}.gset:hover{background:rgba(var(--w),.14)}.gset.no{margin:-.3rem 0;box-shadow:inset 0 0 0 1px rgba(var(--w),.4)}.pop.gb>p{text-align:center;width:100%;max-width:none;font-weight:600;margin:.3rem 0 .6rem}.gb .ctl{align-items:center;gap:.4rem;margin-bottom:.6rem}.gb .ctl .rd{width:2.4rem;height:2.4rem;font-size:1.3rem}.gb input{flex:1;min-width:0;width:3rem;height:2.6rem;text-align:center;font-weight:700;font-size:1.15rem;background:rgba(var(--w),.14);border-radius:.7rem}.pop.gb>.btn{text-align:center}.mus{display:flex;gap:.4rem;margin-bottom:.6rem}.mus .btn{flex:1;height:2.3rem;padding:0 .3rem;font-size:.9rem}.wk{display:flex;align-items:baseline;justify-content:center;gap:.4rem;cursor:text;flex:none}.wk input{width:5.2rem;height:1.4em;line-height:1.4;text-align:center;font:inherit;color:inherit;background:rgba(var(--w),.12);border-radius:.7rem;padding:0 .2rem}.wk input::placeholder{color:inherit;opacity:.75}.pop{position:absolute;z-index:9;top:3.3rem;inset-inline:.8rem;border-radius:1.1rem;background:var(--sf);padding:.5rem;box-shadow:0 1rem 3rem rgba(var(--sh),.5),inset 0 0 0 1px rgba(var(--w),.14)}.pop>button{display:block;width:100%;text-align:start;padding:.55rem .7rem;border-radius:.7rem;font-weight:600}.pop>button:hover{background:rgba(var(--w),.12)}.pop .gl{display:flex;align-items:center;gap:.35rem;padding:.5rem .7rem .2rem;border-top:1px solid var(--line);margin-top:.3rem;font-weight:600}.pop .gl span{flex:1}.pop .gl input{width:6rem;background:rgba(var(--w),.14);border-radius:.6rem;padding:.25rem .5rem}
 .rd{width:2.2rem;height:2.2rem;border-radius:50%;flex:none;font-size:1.25rem;font-weight:600;line-height:1;background:linear-gradient(rgba(var(--w),.3),rgba(var(--w),.12));box-shadow:inset 0 1px 0 rgba(var(--hl),.45);display:grid;place-items:center}.rd:hover{background:rgba(var(--w),.36)}.rd:disabled{opacity:.4}
 .pad{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.ctl{display:flex;gap:.6rem;width:100%}.ctl .btn{flex:1;height:3.1rem;padding:0 .4rem}.ctl .rd{width:3.1rem;height:3.1rem;font-size:1.6rem}
 .jar{flex:1 1 0;min-height:0;aspect-ratio:405/640;max-width:100%;cursor:pointer;position:relative;filter:drop-shadow(0 1rem 1rem rgba(var(--sh),.4))}@media(min-width:1200px){.pad.sv{flex-direction:row;justify-content:center;gap:1rem}.sv .jar{flex:none;height:min(100%,14rem)}.sv .cnt{flex:none;text-align:center}.sv .cnt small{display:block;margin:0}}
@@ -295,10 +295,10 @@ const lunar=n=>{let l=n+2440588-1948440+10632;const k=~~((l-1)/10631);l=l-10631*
 const W={
 today:'امروز',life:'زندگی',myYear:'سال {y}',mine:'هوش مصنوعی',edit:'ویرایش',doneEdit:'تمام',more:'بیشتر',gm:'صبح بخیر',
 ga:'ظهر بخیر',ge:'عصر بخیر',left:'خوب پیش میری{w}، {n} تا مونده.',all:'همه‌ش تموم شد، دمت گرم{w}!',roughSay:'امروز سخت نگیر{w}، یه کار هم کافیه.',roughOk:'همینم خوبه{w}. بقیه‌ش بمونه برای فردا.',howLife:'این روزا زندگیت چطوره{w}؟',why:'هر روز {x} رو ثبت کن. کم‌کم بهت می‌گم روزای خوبت چی مشترک دارن.',
-whyIs:'روزای خوبت بیشتر وقتایی‌ان که {x}.',wWater:'آبت رو کامل خوردی',wSleep:'نزدیک هدفت خوابیدی',wMove:'یه تکونی به خودت دادی',wRead:'مطالعه کردی',wSave:'یه پولی کنار گذاشتی',wMood:'حالت خوب بوده',streak:'روز پشت سر هم',
-rough:'روز سختیه؟',roughOn:'امروز سخته',water:'آب',sleep:'خواب',move:'تحرک',read:'مطالعه',save:'پس‌انداز',mood:'حال و هوا',
-of:'{a} از {b}',goal:'هدف {n}',goalSet:'هدف بذار',goalOf:'هدف {x}',goalOk:'ثبت',gwater:'روزی چند لیوان؟',gsleep:'شبی چند ساعت؟',gmove:'هفته‌ای چند روز؟',gread:'روزی چند صفحه؟',gsave:'روزی چقدر؟ ({u})',show:'{x} رو بیار',unit:'واحد پول',glass1:'یه لیوان +',drag:'کی خوابیدی؟',sleptAt:'خوابیدم',wokeAt:'بیدار شدم',hourW:'ساعت',minW:'دقیقه',howSleep:'ساعت‌ها رو پایین بزن',sl0:'کم خوابیدی، امروز سخت نگیر.',
-sl1:'یه ذره کمه.',sl2:'خوب خوابیدی.',sl3:'حسابی خوابیدی!',slide:'انجام دادی؟ بکش',done:'ایول، انجام شد',daysOf:'{a} از {b} روز',mvHint:'ورزشت چیه؟',pages:'صفحه',
+whyIs:'روزای خوبت بیشتر وقتایی‌ان که {x}.',wWater:'آبت رو کامل خوردی',wSleep:'نزدیک هدفت خوابیدی',wMove:'پیاده‌روی کردی',wRead:'مطالعه کردی',wSave:'یه پولی کنار گذاشتی',wMood:'حالت خوب بوده',streak:'روز پشت سر هم',
+rough:'روز سختیه؟',roughOn:'امروز سخته',water:'آب',sleep:'خواب',move:'پیاده‌روی',read:'مطالعه',save:'پس‌انداز',mood:'حال و هوا',
+of:'{a} از {b}',goal:'هدف {n}',goalSet:'هدف بذار',goalOf:'هدف {x}',goalOk:'ثبت',gwater:'روزی چند لیوان؟',gsleep:'شبی چند ساعت؟',gmove:'روزی چقدر؟',km:'کیلومتر',min:'دقیقه',gread:'روزی چند صفحه؟',gsave:'روزی چقدر؟ ({u})',show:'{x} رو بیار',unit:'واحد پول',glass1:'یه لیوان +',drag:'کی خوابیدی؟',sleptAt:'خوابیدم',wokeAt:'بیدار شدم',hourW:'ساعت',minW:'دقیقه',howSleep:'ساعت‌ها رو پایین بزن',sl0:'کم خوابیدی، امروز سخت نگیر.',
+sl1:'یه ذره کمه.',sl2:'خوب خوابیدی.',sl3:'حسابی خوابیدی!',pages:'صفحه',
 howMood:'چطوری امروز؟',m1:'داغون',m2:'گرفته',m3:'معمولی',m4:'خوب',m5:'عالی',top3:'۳ کار مهم',tomorrow:'فردا',
 planTom:'فردا رو بچین',habits:'عادت‌ها',tasksT:'کارهای امروز',tasksM:'کارهای فردا',newTask:'یه کار بنویس…',tasksD:'کارهای {d}',noDayT:'این روز فعلاً خالیه.',noteB:'یادداشت',
 noTask:'هرچی کار داری این پایین بنویس، بعد مهم‌هاش رو ستاره بزن.',taskN:'کار {n}',star:'بذارش تو ۳ کار مهم',unstar:'از ۳ کار مهم درش بیار',pickT:'یکی از لیست انتخاب کن',pickNo:'اول یه کار تو لیست بنویس',gone:'پاک شد',dump:'هرچی تو سرته بنویس',
@@ -330,7 +330,7 @@ maybe:'{x} (احتمالی)',tahvil:'تحویل سال {y}، حدود ساعت {
 const CHS=[['بدون قند اضافه',14],['هر روز پیاده‌روی',30],['۱۰ صفحه مطالعه',21],['قبل از ۱۱ تو تخت',7],['ساعت اول بدون گوشی',14],['بدون غذای بیرون',30],['یه ماه بدون نوشابه',30]];
 const IDEAS={body:['۱۰ دقیقه برو قدم بزن','۵ دقیقه حرکت کششی برو','نیم ساعت زودتر بخواب'],mind:['۱۰ دقیقه گوشی رو بذار کنار','۳ تا اتفاق خوب رو بنویس','۵ دقیقه نفس عمیق بکش'],money:['موجودی حساب رو چک کن','یه اشتراک بی‌مصرف رو لغو کن','یه کم پول بذار کنار'],work:['اون کار عقب‌افتاده رو بکن','میزت رو مرتب کن','ساعت اول فردا رو بچین'],love:['یه پیام قشنگ براش بفرست','یه قرار دونفره بچین','از روزش بپرس'],family:['به کسی که دلت براش تنگ شده زنگ بزن','شام رو بی‌گوشی بخورید','یه برنامه برای آخر هفته بچین'],fun:['یه کاری فقط واسه دل خودت بکن','یه آلبوم که دوست داری گوش کن','یه جای جدید رو امتحان کن'],home:['یه دور لباس بنداز تو ماشین','یه خرابی کوچیک رو درست کن','یه کشو رو مرتب کن']};
 const DEF={name:'',habits:[],goals:[],top:['','',''],week:['','','','','','',''],move:''}; // a new planner starts empty
-const SHAPE=`{"name":"","habits":["","",""],"goals":[["Goal",["Step 1","Step 2","Step 3","Step 4"]]],"top":["","",""],"week":{"sat":"","sun":"","mon":"","tue":"","wed":"","thu":"","fri":""},"cards":["water","sleep","move"],"move":"","challenge":["",30]}`;
+const SHAPE=`{"name":"","habits":["","",""],"goals":[["Goal",["Step 1","Step 2","Step 3","Step 4"]]],"top":["","",""],"week":{"sat":"","sun":"","mon":"","tue":"","wed":"","thu":"","fri":""},"cards":["water","sleep","move"],"challenge":["",30]}`;
 const PROMPT=(y,d,n)=>`بیا پلنر سال ${y} من رو با هم پر کنیم. هدف‌ها برای از الان تا آخر ساله، یعنی تا ${d} (${n} روز مونده). سه مرحله داره، هیچ‌کدوم رو رد نکن.
 
 مرحله ۱: ازم سؤال بپرس. هر بار فقط یه سؤال کوتاه، بعد صبر کن جواب بدم. اگه جوابم مبهم بود، یه بار دیگه بپرس و برو سراغ بعدی.
@@ -339,7 +339,7 @@ const PROMPT=(y,d,n)=>`بیا پلنر سال ${y} من رو با هم پر کن
 - تا آخر امسال می‌خوام به کدوم ۳ یا ۴ هدف برسم؟ باید تو همین مدت شدنی باشن. کار یا پول، سلامتی، و خانواده یا زندگی شخصی. اگه شد با عدد یا تاریخ.
 - یه هفته معمولی خوب، از شنبه تا جمعه، برام چه شکلیه؟
 - کدوم ۳ تا ۵ عادت کوچیک من رو به این هدف‌ها می‌رسونه؟
-- هر روز چی رو ثبت کنم؟ ۳ تا از: آب، خواب، تحرک، مطالعه، پس‌انداز، حال و هوا. اگه تحرک رو انتخاب کردم، چه کاری؟
+- هر روز چی رو ثبت کنم؟ ۳ تا از: آب، خواب، پیاده‌روی، مطالعه، پس‌انداز، حال و هوا.
 - دلم می‌خواد با یه چالش چندروزه شروع کنم؟ می‌تونم بگم نه.
 
 مرحله ۲: هدف‌هام رو خلاصه بهم بگو و هرکدوم رو به ۴ قدم پشت سر هم تقسیم کن. یادآوری کن که قدم‌ها پیشنهاد خودته. بپرس خوبه یا نه، و اگه نبود درستش کن.
@@ -352,9 +352,9 @@ ${SHAPE}
 - cards: سه تا از water, sleep, move, read, save, mood. challenge: اسم چالش و تعداد روز، یا [].
 - چیزی از خودت نساز. اگه چیزی کم بود بپرس.
 بعد بگو بلوک رو کپی کنم و توی پلنر بذارم.`;
-const PROMPT_DAY=(d,h,open,goals)=>`بیا کارهای امروزم رو با هم بچینیم. امروز ${d} هست و ساعت حدود ${h}. سه مرحله داره، هیچ‌کدوم رو رد نکن.
+const PROMPT_DAY=(d,h,open,goals,cards)=>`بیا کارهای امروزم رو با هم بچینیم. امروز ${d} هست و ساعت حدود ${h}. سه مرحله داره، هیچ‌کدوم رو رد نکن.
 
-${open.length?'کارهایی که الان تو لیستم مونده:\n'+open.map(x=>'- '+x).join('\n'):'لیست امروزم فعلاً خالیه.'}${goals.length?'\n\nهدف‌های امسالم: '+goals.join('، '):''}
+${open.length?'کارهایی که الان تو لیستم مونده:\n'+open.map(x=>'- '+x).join('\n'):'لیست امروزم فعلاً خالیه.'}${goals.length?'\n\nهدف‌های امسالم: '+goals.join('، '):''}${cards.length?'\n\nهدف‌های روزانه‌ام: '+cards.join('، ')+'. این‌ها رو جدا توی پلنر ثبت می‌کنم.':''}
 
 مرحله ۱: ازم سؤال بپرس. هر بار فقط یه سؤال کوتاه، بعد صبر کن جواب بدم.
 - از الان تا شب چقدر وقت آزاد دارم و انرژیم چطوره؟
@@ -367,7 +367,7 @@ ${open.length?'کارهایی که الان تو لیستم مونده:\n'+open.
 {"tasks":["","",""],"top":["","",""]}
 - کلیدها انگلیسی بمونن، متن‌ها فارسی باشن.
 - tasks: همه‌ی کارهایی که امروز باید انجام بدم، حداکثر ۱۰ تا، هرکدوم حداکثر ۴۰ حرف. اگه ساعت داره، تو متنش بنویس. کارهای قبلی که می‌مونن هم با همون متن خودشون توش باشن.
-- top: سه کار مهم‌تر، دقیقاً با همون متنی که تو tasks هست.
+- top: سه کار مهم‌تر، دقیقاً با همون متنی که تو tasks هست.${cards.length?'\n- هدف‌های روزانه‌ام رو تو tasks و top ننویس، فقط موقع چیدن کارها براشون وقت کنار بذار.':''}
 - چیزی از خودت نساز. اگه چیزی کم بود بپرس.
 بعد بگو بلوک رو کپی کنم و توی تب «امروز» پلنر بذارم.`;
 const PROMPT_LIFE=(m,keys,last)=>`بیا ببینیم زندگیم این روزا چطوره و به ۸ بخشش نمره بدیم. این برای ${m} هست. سه مرحله داره، هیچ‌کدوم رو رد نکن.
@@ -432,7 +432,7 @@ const yEnd=()=>add(mk(baseY()+1,1,1),-1),daysLeft=()=>Math.round((yEnd()-at(TD()
 let yOff=0;const Y=()=>baseY()+yOff;
 const moonAge=d=>{const j=d/864e5+2440587.5;return(((j-2451550.1)/29.530588853)%1+1)%1};
 /* data saved by the version that also had English and the Gregorian calendar */
-const fix=o=>{o=Object.assign(FRESH(),o);if(!SKINS.includes(o.theme))o.theme='amber';if(o.mode!='light')o.mode='dark';o.me=o.me&&typeof o.me=='object'?o.me:{};if(!/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(o.me.pic||''))delete o.me.pic;
+const fix=o=>{o=Object.assign(FRESH(),o);if(!SKINS.includes(o.theme))o.theme='amber';if(o.mode!='light')o.mode='dark';if(o.goal)delete o.goal.move;o.me=o.me&&typeof o.me=='object'?o.me:{};if(!/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(o.me.pic||''))delete o.me.pic;
   if(o.cal=='g'){const m1=d=>{const[y,m]=parts(d);return iso(mk(y,m,1))},cur=TD().slice(0,8)+'01';o.todo.forEach(x=>{x.a=m1(!x.d&&x.a==cur?now():add(at(x.a),14))})}
   if(o.gy&&typeof o.gy=='object'){const y=o.gy.j,p=o.past[0];if(p?.c=='g'&&y==baseY()&&o.plan&&!o.plan.goals.length){o.plan.goals=p.goals;o.gd=p.gd;o.past.shift()}o.gy=y} // a 1 January is no new year here
   o.past.forEach(p=>{if(p.c=='g')p.y-=621;delete p.c});delete o.lang;delete o.cal;
@@ -460,22 +460,25 @@ const tick=(i,n,on)=>{const o=ownT(i)[n],q=day(i),v=on?1:0;q.c=[...S.tr];q.n=top
 const nameT=(i,n,s)=>{const o=ownT(i)[n];if(o.k==null)o.s=s;else{const a=[...topOf(i)];a[o.k]=s;day(i).x=a}};
 const star=(i,n)=>{const A=ownT(i),q=day(i),o=A[n],x=[...topOf(i)];if(o.k!=null){A[n]={s:x[o.k],d:q.t[o.k]?1:0};x[o.k]='';q.t[o.k]=0}else{const j=x.findIndex(s=>!s.trim());if(j<0)return toast(t('full'));x[j]=o.s;q.t[j]=o.d;A[n]={k:j}}q.x=x;save();draw()};
 const delT=(i,n)=>withUndo(t('gone'),()=>{const A=ownT(i),q=day(i),o=A[n];if(o.k!=null){const x=[...topOf(i)];x[o.k]='';q.x=x;q.t[o.k]=0}A.splice(n,1)});
-/* A goal is only what the user has set; there are no ready-made ones. MAXG: the largest goal each card takes (move counts days in a week). */
-const CARDS=['water','sleep','move','read','save','mood'],MAXG={water:30,sleep:16,move:7,read:1000,save:1e9},goalOf=k=>S.goal[k]||null;
-const setGoal=(k,n)=>{n=k=='sleep'?Math.round(n*4)/4:Math.round(n);if(n>0)S.goal[k]=Math.min(n,MAXG[k]);else delete S.goal[k];save()};
+/* A goal is only what the user has set; there are no ready-made ones. MAXG: the largest goal each card takes.
+   Walking (move) is measured in km or in minutes: goal.mu says which, and both the goals and the days keep the two apart. */
+const CARDS=['water','sleep','move','read','save','mood'],MAXG={water:30,sleep:16,km:100,min:600,read:1000,save:1e9},mu=()=>S.goal.mu=='min'?'min':'km',gk=k=>k=='move'?mu():k,goalOf=k=>S.goal[gk(k)]||null;
+const numIn=s=>parseFloat(lat(s).replace(/[٫\/]/g,'.').replace(/[^\d.]/g,''))||0,valOf=(i,k)=>{const v=peek(i).v||{};return k=='move'?v[mu()]??v.km??v.min??v.move:v[k]};
+const setGoal=(k,n)=>{k=gk(k);n=k=='sleep'?Math.round(n*4)/4:k=='km'?Math.round(n*10)/10:Math.round(n);if(n>0)S.goal[k]=Math.min(n,MAXG[k]);else delete S.goal[k];save()};
 const trOf=i=>peek(i).c||S.tr;
 /* sleep: only the goal itself is full; each hour under or over it takes the same share off */
-/* null = the card does not count that day: it has no goal yet, or it is a day off after the week's goal for moving is reached */
-const moved=i=>wkDays(at(i)).filter(x=>iso(x)<=i&&peek(iso(x)).v?.move).length;
-const frac=(i,k)=>{const v=peek(i).v?.[k],G=goalOf(k);if(k=='mood')return v==null?0:1;if(!G)return null;if(k=='move')return v?1:moved(i)>=G?null:0;if(v==null)return 0;return k=='sleep'?clamp(1-Math.abs(v-G)/G,0,1):clamp(v/G,0,1)};
+/* null = the card does not count that day, because it has no goal */
+/* v.move is a walk without an amount: days from the version that only had a tick */
+const walk=i=>{const v=peek(i).v||{},G=goalOf('move'),A=['km','min'].filter(u=>v[u]&&S.goal[u]).map(u=>clamp(v[u]/S.goal[u],0,1));return A.length?Math.max(...A):!G?null:v.move?1:(v.km||v.min)&&i<TD()?null:0};
+const frac=(i,k)=>{const v=peek(i).v?.[k],G=goalOf(k);if(k=='mood')return v==null?0:1;if(k=='move')return walk(i);if(!G)return null;if(v==null)return 0;return k=='sleep'?clamp(1-Math.abs(v-G)/G,0,1):clamp(v/G,0,1)};
 /* hours between going to bed and waking up, both in minutes after midnight */
 function slept(z){if(z?.[0]==null||z[1]==null)return null;const n=(z[1]-z[0]+1440)%1440;return n?Math.round(n/60*100)/100:null}
 const score=i=>{const d=S.days[i];if(!d)return 0;const F=trOf(i).map(k=>frac(i,k)).filter(x=>x!=null);let a=F.reduce((s,x)=>s+x*10,0),w=F.length*10;const n=d.x?d.x.filter(Boolean).length:(d.n??topOf(i).filter(Boolean).length),k=(d.t||[]).filter((x,j)=>x&&(!d.x||d.x[j])).length;if(n){a+=Math.min(1,k/n)*40;w+=40}const h=plan().habits;if(h.length){a+=h.filter(x=>d.h?.[x[0]]).length/h.length*30;w+=30}if(!w)return 0;a=Math.round(a/w*100);return d.r&&a>0?Math.max(a,60):a};
 const good=i=>score(i)>=50;
 const streak=()=>{let d=now(),n=0;if(!good(iso(d)))d=add(d,-1);while(good(iso(d))){n++;d=add(d,-1)}return n};
-const leftN=i=>{const d=peek(i),x=topOf(i);return trOf(i).filter(k=>{const v=d.v?.[k],f=frac(i,k);return k=='sleep'||!goalOf(k)?v==null:f!=null&&f<1}).length+x.filter((s,j)=>s&&!d.t?.[j]).length+plan().habits.filter(h=>!d.h?.[h[0]]).length+tasks(i).filter(o=>o.k==null&&!o.d).length};
+const leftN=i=>{const d=peek(i),x=topOf(i);return trOf(i).filter(k=>{const v=valOf(i,k),f=frac(i,k);return k=='sleep'||!goalOf(k)?v==null:f!=null&&f<1}).length+x.filter((s,j)=>s&&!d.t?.[j]).length+plan().habits.filter(h=>!d.h?.[h[0]]).length+tasks(i).filter(o=>o.k==null&&!o.d).length};
 const whyT=()=>{const a=S.tr.map(k=>t(k));return t('why',{x:a.slice(0,-1).join('، ')+' و '+a[a.length-1]})}; // names the 3 cards the user has chosen
-const insight=()=>{const K=Object.keys(S.days).filter(k=>score(k)>0).sort().slice(-60);if(K.length<7)return whyT();const T={water:['wWater',v=>goalOf('water')&&v>=goalOf('water')],sleep:['wSleep',v=>goalOf('sleep')&&Math.abs(v-goalOf('sleep'))<=1],move:['wMove',v=>v>0],read:['wRead',v=>v>0],save:['wSave',v=>v>0],mood:['wMood',v=>v>=4]};let best=.15,b=null;const G=K.filter(k=>score(k)>=65),B=K.filter(k=>score(k)<65);if(G.length<3||B.length<2)return whyT();for(const k in T){const r=A=>A.filter(i=>{const v=peek(i).v?.[k];return v!=null&&T[k][1](v)}).length/A.length;const x=r(G)-r(B);if(x>best&&r(G)>.6){best=x;b=k}}return b?t('whyIs',{x:t(T[b][0])}):whyT()};
+const insight=()=>{const K=Object.keys(S.days).filter(k=>score(k)>0).sort().slice(-60);if(K.length<7)return whyT();const T={water:['wWater',v=>goalOf('water')&&v>=goalOf('water')],sleep:['wSleep',v=>goalOf('sleep')&&Math.abs(v-goalOf('sleep'))<=1],move:['wMove',v=>v>0],read:['wRead',v=>v>0],save:['wSave',v=>v>0],mood:['wMood',v=>v>=4]};let best=.15,b=null;const G=K.filter(k=>score(k)>=65),B=K.filter(k=>score(k)<65);if(G.length<3||B.length<2)return whyT();for(const k in T){const r=A=>A.filter(i=>{const v=valOf(i,k);return v!=null&&T[k][1](v)}).length/A.length;const x=r(G)-r(B);if(x>best&&r(G)>.6){best=x;b=k}}return b?t('whyIs',{x:t(T[b][0])}):whyT()};
 
 /* ---------- shell ---------- */
 let toastT;const toast=(m,fn)=>{const b=$('toast');b.replaceChildren(el('span',{},m));if(fn)b.append(btn('',t('undo'),()=>{fn();b.classList.remove('on')}));b.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('on'),fn?7000:3500)};
@@ -556,7 +559,7 @@ function tracker(k,j){
   const v=peek(TD()).v?.[k],G=goalOf(k);let info=G?t('goal',{n:G}):t('goalSet'),body=[];
   if(k=='water'){if(G)info=t('of',{a:v||0,b:G});else if(v)info=num(v)+' · '+info;body=[el('div',{className:'pad',html:glass()}),el('div',{className:'ctl'},btn('rd','−',()=>setV(k,Math.max(0,(v||0)-1)||null),{disabled:!v,'aria-label':t('less')}),btn('btn',t('glass1'),()=>setV(k,(v||0)+1),{'data-k':'w+'}))];body[0].firstChild.onclick=()=>setV(k,(v||0)+1);pour(body[0].firstChild,clamp((v||0)/(G||8),0,1))}
   if(k=='sleep'){body=[sleepDial(v),sleepTimes()]}
-  if(k=='move'){if(G)info=t('daysOf',{a:moved(TD()),b:G});const inp=el('input',{type:'text',className:'nm',value:plan().move||'',placeholder:t('mvHint'),'aria-label':t('mvHint'),oninput:e=>{own().move=e.target.value;save()}});body=[el('div',{className:'pad'},el('img',{className:'shoe',src:IMG['o-shoe'],alt:'',draggable:false}),inp),slider(!!v,on=>setV('move',on?1:null))]}
+  if(k=='move')[info,body]=walkCard(info);
   if(k=='read'||k=='save'){const st=k=='read'?5:G?Math.max(1,Math.round(G/4)):50,u=k=='read'?t('pages'):S.unit||'هزار تومان';body=[el('div',{className:'pad'+(k=='save'?' sv':'')},k=='read'?el('img',{className:'thing',src:IMG['o-books'],alt:''}):jar(clamp((v||0)/(G||200),0,1),()=>setV(k,(v||0)+st)),el('div',{className:'cnt'},num(v||0),el('small',{},u))),el('div',{className:'bar'},el('i',{style:`width:${G?clamp((v||0)/G,0,1)*100:0}%`})),el('div',{className:'ctl'},btn('rd','−',()=>setV(k,Math.max(0,(v||0)-st)||null),{disabled:!v,'aria-label':t('less')}),btn('btn','+ '+num(st),()=>setV(k,(v||0)+st),{'data-k':k+'+'}))]}
   if(k=='mood')body=[el('div',{className:'pad'},el('img',{className:'thing',src:IMG['o-mood'+(v||3)],alt:'',style:v?'':'opacity:.55'}),el('div',{className:'word',style:'margin:.5rem'},v?t('m'+v):t('howMood'))),el('div',{className:'moods'},[1,2,3,4,5].map(m=>el('button',{type:'button','aria-label':t('m'+m),title:t('m'+m),'aria-pressed':v==m,onclick:()=>setV(k,v==m?null:m)},el('img',{src:IMG['o-mood'+m],alt:''}))))];
   const c=el('section',{className:'g tr','aria-label':t(k)},el('h2',{},btn('',t(k),e=>{e.stopPropagation();pop=pop==k?null:k;draw()},{'aria-expanded':pop==k,'data-k':'h'+k}),el('span',{},k=='mood'?'':btn('gset'+(G?'':' no'),info,e=>{e.stopPropagation();pop=pop=='g'+k?null:'g'+k;draw()},{'aria-expanded':pop=='g'+k,'aria-label':t('goalOf',{x:t(k)})+': '+info,'data-k':'g'+k}))),...body);
@@ -564,11 +567,18 @@ function tracker(k,j){
   if(pop=='g'+k)c.append(goalBox(k,G));
   return c;
 }
+function walkCard(info){
+  const u=mu(),G=goalOf('move'),st=u=='km'?.5:5,d=()=>peek(TD()).v||{},now=()=>d()[u]||0,inf=()=>G?t('of',{a:now(),b:G}):info,w=()=>`width:${G?clamp(now()/G,0,1)*100:0}%`;
+  const put=n=>{const q=day(TD());q.c=[...S.tr];q.v=q.v||{};n=Math.min(Math.round(n*100)/100,MAXG[u]);delete q.v.move;if(n>0)q.v[u]=n;else delete q.v[u];save()};
+  const bar=el('i',{style:w()}),less=btn('rd','−',()=>{put(Math.max(0,now()-st));draw()},{disabled:!now()&&!d().move,'aria-label':t('less')});
+  const inp=el('input',{type:'text',inputMode:'decimal',value:now()?num(now()):d().move?'✓':'',placeholder:num(0),'aria-label':t('move')+'، '+t(u),'data-k':'mv',onfocus:e=>e.target.select(),onkeydown:e=>{if(e.key=='Enter')e.target.blur()},
+    oninput:e=>{put(numIn(e.target.value));bar.style=w();less.disabled=!now();const c=inp.closest('.tr');if(G)c.querySelector('.gset').textContent=inf();const p=document.querySelector('.page.day>.col');p.querySelector('.dial').replaceWith(dial());p.querySelector('.foot b').textContent=num(streak());shell()}}); // typing: only what depends on it is redrawn, so the keyboard stays open
+  return[inf(),[el('div',{className:'pad'},el('img',{className:'shoe',src:IMG['o-shoe'],alt:'',draggable:false}),el('label',{className:'cnt wk'},inp,el('small',{},t(u)))),el('div',{className:'bar'},bar),el('div',{className:'ctl'},less,btn('btn','+ '+num(st),()=>{put(now()+st);draw()},{'data-k':'move+'}))]]}
 /* setting the goal of a card: what is typed is saved at once, the page is redrawn when the box closes */
 function goalBox(k,G){
-  const st={water:1,sleep:.5,move:1,read:5,save:50}[k],shut=()=>{pop=null;draw()},by=n=>{setGoal(k,Math.max(st,n));draw()};
-  const inp=el('input',{type:'text',inputMode:k=='sleep'?'decimal':'numeric',value:G?num(G):'','aria-label':t('goalOf',{x:t(k)}),'data-k':'gi'+k,oninput:e=>setGoal(k,parseFloat(lat(e.target.value).replace(/[٫\/]/g,'.').replace(/[^\d.]/g,''))||0),onkeydown:e=>{if(e.key=='Enter')shut()}});
-  return el('div',{className:'pop gb',onclick:e=>e.stopPropagation()},el('p',{},k=='save'?t('gsave',{u:S.unit||'هزار تومان'}):t('g'+k)),el('div',{className:'ctl'},btn('rd','+',()=>by((goalOf(k)||0)+st),{'aria-label':t('moreP')}),inp,btn('rd','−',()=>by((goalOf(k)||0)-st),{disabled:!G,'aria-label':t('less')})),btn('btn w',t('goalOk'),shut));
+  const st={water:1,sleep:.5,km:.5,min:5,read:5,save:50}[gk(k)],shut=()=>{pop=null;draw()},by=n=>{setGoal(k,Math.max(st,n));draw()};
+  const inp=el('input',{type:'text',inputMode:k=='sleep'||k=='move'?'decimal':'numeric',value:G?num(G):'','aria-label':t('goalOf',{x:t(k)}),'data-k':'gi'+k,oninput:e=>setGoal(k,numIn(e.target.value)),onkeydown:e=>{if(e.key=='Enter')shut()}});
+  return el('div',{className:'pop gb',onclick:e=>e.stopPropagation()},el('p',{},k=='save'?t('gsave',{u:S.unit||'هزار تومان'}):t('g'+k)),k=='move'&&el('div',{className:'mus'},['km','min'].map(u=>btn('btn',t(u),()=>{S.goal.mu=u;save();draw()},{'aria-pressed':mu()==u,'data-k':'mu'+u}))),el('div',{className:'ctl'},btn('rd','+',()=>by((goalOf(k)||0)+st),{'aria-label':t('moreP')}),inp,btn('rd','−',()=>by((goalOf(k)||0)-st),{disabled:!G,'aria-label':t('less')})),btn('btn w',t('goalOk'),shut));
 }
 /* The bottle: w-e is the empty bottle, w-f only its water. The water is cut off at the level; lastW is the level shown last. */
 const gTop=f=>f>=1?0:f<=0?100:96-f*78,gSet=(g,f)=>{const y=gTop(f);g.style.setProperty('--y',y+'%');g.style.setProperty('--s',f>0&&f<1?1:0)};
@@ -593,12 +603,6 @@ function sleepDial(v){
   w.setAttribute('aria-label',h==null?t('howSleep'):`${t('sleep')}: ${num(time)}`);
   w.innerHTML=svg('0 0 200 200',`<defs><linearGradient id="nt"><stop offset="0" stop-color="#7f8cff"/><stop offset="1" stop-color="var(--fg)"/></linearGradient><clipPath id="mc"><circle cx="100" cy="92" r="53"/></clipPath></defs>${[...Array(11)].map((_,i)=>`<path d="M${P(2+i,86)}L${P(2+i,91)}" stroke="var(--fg)" stroke-opacity=".6" stroke-width="1.500"/>`).join('')}<path d="${arc(lo,hi,79)}" fill="none" stroke="var(--fg)" stroke-opacity=".25" stroke-width="4.500" stroke-linecap="round"/>${h!=null&&h>lo?`<path d="${arc(lo,c,79)}" fill="none" stroke="url(#nt)" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 5px #aab9ff)"/>`:''}<image href="${IMG['o-moon']}" x="44" y="36" width="112" height="112" style="filter:drop-shadow(0 0 ${6+f*10}px rgba(200,215,255,${.2+f*.5}))"/>${f<1?`<path d="M100 39a53 53 0 0 0 0 106A${Math.abs(rx).toFixed(1)} 53 0 0 ${rx>0?0:1} 100 39z" fill="#0a1230" opacity=".88" clip-path="url(#mc)" style="filter:blur(1.6px)"/>`:''}<text x="100" y="178" font-size="${h==null?20:27}" direction="rtl">${h==null?t('drag'):num(time)}</text><text x="100" y="197" font-size="12.500" direction="rtl">${h==null?t('howSleep'):!G?'':t(s<=G-2?'sl0':s<G?'sl1':s<=G+1?'sl2':'sl3')}</text>`);
   return el('div',{className:'pad'},w)}
-function slider(on,fn){
-  const b=el('b',{},on?'✓':'›'),s=el('div',{className:'slide'+(on?' ok':''),role:'button',tabIndex:0,'aria-pressed':on,'aria-label':t('slide'),'data-k':'slide',style:`--x:${on?1:0}`},el('i'),el('span',{},t(on?'done':'slide')),b);let sx=0,x=on?1:0,dn=false,mv=0;
-  s.onpointerdown=e=>{dn=true;mv=0;sx=e.clientX;s.setPointerCapture(e.pointerId);s.classList.remove('an')};
-  s.onpointermove=e=>{if(!dn)return;const w=s.offsetWidth-s.offsetHeight,d=(e.clientX-sx)*-1;mv=Math.max(mv,Math.abs(d));x=clamp((on?1:0)+d/w,0,1);s.style.setProperty('--x',x);const sh=document.querySelector('.shoe');if(sh)sh.style.transform=`translateX(${x*-1*14}px) rotate(${-Math.sin(x*9)*7}deg)`};
-  const end=()=>{if(!dn)return;dn=false;s.classList.add('an');const to=mv<5?!on:x>.6;s.style.setProperty('--x',to?1:0);const sh=document.querySelector('.shoe');if(sh)sh.style.transform='';if(to!=on)setTimeout(()=>fn(to),mv<5?380:160)};
-  s.onpointerup=end;s.onpointercancel=()=>{x=on?1:0;mv=9;end()};s.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();fn(!on)}};return s}
 let newT='';
 const starImg=()=>`<img src="${IMG['t-star']}" alt="" draggable="false">`;
 const dayI=()=>tomo?iso(add(now(),1)):TD();
@@ -644,12 +648,12 @@ function findDate(s){
   return null}
 function dump(raw){
   withUndo('',()=>{const c={inTop:0,inTom:0,inLater:0,inLog:0},i=TD(),tm=iso(add(now(),1));
-    const log=(k,v,sum)=>{const d=day(i);d.v=d.v||{};d.v[k]=sum?(d.v[k]||0)+v:v;if(!S.tr.includes(k))d.c=[...S.tr];c.inLog++};
+    const log=(k,v,sum)=>{const d=day(i);d.v=d.v||{};d.v[k]=sum?(d.v[k]||0)+v:v;if(!S.tr.includes(k=='km'||k=='min'?'move':k))d.c=[...S.tr];c.inLog++};
     const put=(w,s)=>{addT(w,s);return true};
     for(const part of raw.split(/[,،;؛\n]/)){const s=nrm(part);if(!s)continue;let m;
       if(m=s.match(/(\d+)[\s\u200c]*لیوان/)){log('water',+m[1],1);continue}
       if(m=s.match(/(\d+)[\s\u200c]*صفحه[\s\u200c]*(?:خوندم|خواندم)?$/)){log('read',+m[1],1);continue}
-      if(/پیاده[\s\u200c]*روی کردم|راه رفتم|دویدم|ورزش کردم|باشگاه رفتم/.test(s)){log('move',1);continue}
+      if(/پیاده[\s\u200c]*روی کردم|پیاده[\s\u200c]*رفتم|راه رفتم|دویدم/.test(s)){const a=s.match(/(\d+(?:[.\/٫]\d+)?)[\s\u200c]*(کیلومتر|دقیقه|ساعت)/),n=a&&numIn(a[1]);if(n)log(a[2]=='کیلومتر'?'km':'min',a[2]=='ساعت'?Math.round(n*60):n,1);else log('move',1);continue}
       const fa=/[۰-۹]/.test(part),fx=z=>fa?z.replace(/\d/g,q=>'۰۱۲۳۴۵۶۷۸۹'[q]):z,f=findDate(s);if(f&&f[1]){const d=f[0],x=fx(f[1]);if(d==i){if(put(i,x)){c.inTop++;continue}}if(d==tm){if(put(tm,x)){c.inTom++;continue}}(S.notes[d]=S.notes[d]||[]).push(x);c.inLater++;continue}
       put(i,fx(s));c.inTop++}
     return t('sorted',{x:Object.keys(c).filter(k=>c[k]).map(k=>t(k,{n:c[k]})).join('، ')})})}
@@ -834,9 +838,11 @@ const mineH=()=>plan().habits.map(h=>h[1]).filter(h=>h.trim()&&!DEF.habits.some(
 const lastR=()=>{const k=Object.keys(S.life).sort().pop();return k?S.life[k]:{}};
 const AIP={
   all:()=>PROMPT(num(baseY()),fmt(yEnd()),num(daysLeft())),
-  day:()=>PROMPT_DAY(`${dName(now())} ${fmt(now(),true)}`,num(now().getHours()),mineT(),mineG().map(g=>g[0])),
+  day:()=>PROMPT_DAY(`${dName(now())} ${fmt(now(),true)}`,num(now().getHours()),mineT(),mineG().map(g=>g[0]),mineC()),
   life:()=>{const r=lastR();return PROMPT_LIFE(`${mName(parts(now())[1])} ${num(baseY())}`,PK.map(k=>`${k}: ${t(k)}`),PK.filter(k=>r[k]).map(k=>`${t(k)} ${num(r[k])}`))},
   year:()=>{const g=mineG(),h=mineH();return PROMPT_YEAR(num(baseY()),fmt(yEnd()),num(daysLeft()),g.length||h.length?JSON.stringify({goals:g,habits:h}):'')}};
+/* the daily goals of the cards on the page, with what is logged so far */
+const mineC=()=>S.tr.filter(goalOf).map(k=>{const u={water:'لیوان',sleep:'ساعت',km:t('km'),min:t('min'),read:t('pages'),save:S.unit||'هزار تومان'}[gk(k)],v=peek(TD()).v?.[gk(k)];return `${t(k)} ${num(goalOf(k))} ${u}`+(v?` (تا الان ${num(v)})`:'')});
 const aiKind=j=>j.tasks?'day':j.life?'life':j.goals?(j.top||j.cards||j.move!=null?'all':'year'):null;
 /* the first {...} in the answer, whatever is written around it */
 function aiRead(v){const a=v.indexOf('{'),b=v.lastIndexOf('}');if(a<0||b<a)return null;const s=v.slice(a,b+1);for(const x of[s,s.replace(/[“”„]/g,'"').replace(/,\s*([\]}])/g,'$1')])try{const j=JSON.parse(x);if(j&&typeof j=='object')return j}catch(e){}return null}
