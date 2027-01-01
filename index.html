@@ -174,6 +174,8 @@ html{font-size:15px}body{overflow:auto;height:auto}#app{display:block;height:aut
 #gs{position:fixed;z-index:35;bottom:1.4rem;left:50%;transform:translateX(-50%)}@media(max-width:900px){#gs{bottom:6.6rem}}
 .gate #app{visibility:hidden}.gate #logo{visibility:visible}
 .dial b{justify-items:center}.dial b small{font-size:1.15rem;font-weight:600;letter-spacing:0;opacity:.85;margin-top:.1rem}
+/* the mood button under the dial */
+.md{position:relative;flex:none;margin-top:.9rem}.page>.col:has(.pop){position:relative;z-index:20}.md>.btn{display:flex;align-items:center;gap:.5rem;padding:.3rem 1.1rem .3rem .9rem}.md>.btn img{width:1.9rem;height:1.9rem}.md .pop{top:calc(100% + .5rem);inset-inline:auto;left:50%;transform:translateX(-50%);width:17rem;padding:.8rem .6rem;text-shadow:none}.md .moods span{display:block;font-size:.84rem;font-weight:600;line-height:1.7}.md .moods button{border-radius:.8rem;opacity:.85}.md .moods button[aria-pressed=true]{background:rgba(var(--w),.18)}
 /* read from left to right: went to bed, then woke up */
 .zz{direction:ltr}.zz span{direction:rtl}
 /* the steps of a day have up to five digits */
@@ -341,7 +343,7 @@ const PROMPT=(y,d,n)=>`بیا پلنر سال ${y} من رو با هم پر کن
 - تا آخر امسال می‌خوام به کدوم ۳ یا ۴ هدف برسم؟ باید تو همین مدت شدنی باشن. کار یا پول، سلامتی، و خانواده یا زندگی شخصی. اگه شد با عدد یا تاریخ.
 - یه هفته معمولی خوب، از شنبه تا جمعه، برام چه شکلیه؟
 - کدوم ۳ تا ۵ عادت کوچیک من رو به این هدف‌ها می‌رسونه؟
-- هر روز چی رو ثبت کنم؟ ۴ تا از: آب، خواب، پیاده‌روی، مطالعه، پس‌انداز، حال و هوا.
+- هر روز چی رو ثبت کنم؟ ۴ تا از: آب، خواب، پیاده‌روی، مطالعه، پس‌انداز.
 - دلم می‌خواد با یه چالش چندروزه شروع کنم؟ می‌تونم بگم نه.
 
 مرحله ۲: هدف‌هام رو خلاصه بهم بگو و هرکدوم رو به ۴ قدم پشت سر هم تقسیم کن. یادآوری کن که قدم‌ها پیشنهاد خودته. بپرس خوبه یا نه، و اگه نبود درستش کن.
@@ -351,7 +353,7 @@ ${SHAPE}
 - کلیدها انگلیسی بمونن، متن‌ها فارسی باشن.
 - habits: ۳ تا ۵ مورد، هرکدوم حداکثر ۲۲ حرف. goals: ۳ یا ۴ هدف، هر هدف حداکثر ۲۴ حرف و هر قدم حداکثر ۱۲ حرف.
 - top: سه کار اول، هرکدوم حداکثر ۲۸ حرف. week: برای هر روز ۱ تا ۳ کلمه.
-- cards: چهار تا از water, sleep, move, read, save, mood. challenge: اسم چالش و تعداد روز، یا [].
+- cards: چهار تا از water, sleep, move, read, save. challenge: اسم چالش و تعداد روز، یا [].
 - چیزی از خودت نساز. اگه چیزی کم بود بپرس.
 بعد بگو بلوک رو کپی کنم و توی پلنر بذارم.`;
 const PROMPT_DAY=(d,h,open,goals,cards)=>`بیا کارهای امروزم رو با هم بچینیم. امروز ${d} هست و ساعت حدود ${h}. سه مرحله داره، هیچ‌کدوم رو رد نکن.
@@ -405,7 +407,7 @@ ${cur?'\nهدف‌ها و عادت‌هایی که الان دارم:\n'+cur+'\n
 
 /* ---------- state ---------- */
 const KEY='my-planner-v1',$=i=>document.getElementById(i),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),clone=o=>JSON.parse(JSON.stringify(o));
-const CARDS=['water','sleep','move','read','save','mood'];
+const CARDS=['water','sleep','move','read','save']; // the mood has its own button under the dial
 const FRESH=()=>({v:1,theme:'gold',mode:'dark',bg:0,pg:'day',plan:null,days:{},gd:{},notes:{},tr:['water','sleep','move','read'],goal:{},unit:'',climb:null,peaks:0,life:{},todo:[],gy:null,past:[],me:{}});
 const SKINS=['gold','neon','ruby','tactile','clay','gamer','classic'];
 let S=FRESH(),canSave=true;
@@ -562,17 +564,21 @@ const setV=(k,v)=>{const d=day(TD());d.c=[...S.tr];d.v=d.v||{};if(v==null)delete
 /* ---------- Today ---------- */
 function pgDay(){
   const i=TD(),d=peek(i),n=streak();
-  const left=el('div',{className:'col'},dial(),el('div',{className:'why'},S.notes[i]?t('today')+': '+S.notes[i].join('، '):insight()),el('div',{className:'foot'},el('div',{},el('b',{},num(n)),t('streak'),el('small',{},t('streakP'))),btn('btn',t(d.r?'roughOn':'rough'),()=>{day(i).r=d.r?0:1;save();draw()},{'aria-pressed':!!d.r,'data-k':'rough'})));
+  const left=el('div',{className:'col'},dial(),moodBtn(),el('div',{className:'why'},S.notes[i]?t('today')+': '+S.notes[i].join('، '):insight()),el('div',{className:'foot'},el('div',{},el('b',{},num(n)),t('streak'),el('small',{},t('streakP'))),btn('btn',t(d.r?'roughOn':'rough'),()=>{day(i).r=d.r?0:1;save();draw()},{'aria-pressed':!!d.r,'data-k':'rough'})));
   return[left,...S.tr.map((k,j)=>tracker(k,j)),list(),habCard(),climb()];
 }
+/* today's mood: a button that opens the five faces; the same face again takes the choice back */
+function moodBtn(){
+  const v=peek(TD()).v?.mood,on=pop=='mood';
+  return el('div',{className:'md'},btn('btn s',[el('img',{src:IMG['o-mood'+(v||4)],alt:''}),el('span',{},v?`${t('mood')}: ${t('m'+v)}`:t('howMood'))],e=>{e.stopPropagation();pop=on?null:'mood';draw()},{'aria-expanded':on,'data-k':'mood'}),
+    on&&el('div',{className:'pop',onclick:e=>e.stopPropagation()},el('div',{className:'moods'},[1,2,3,4,5].map(m=>el('button',{type:'button','aria-pressed':v==m,onclick:()=>{pop=null;setV('mood',v==m?null:m)}},el('img',{src:IMG['o-mood'+m],alt:''}),el('span',{},t('m'+m)))))))}
 function tracker(k,j){
   const K=gk(k),v=peek(TD()).v?.[K],G=goalOf(k);let info=G?t('goal',{n:G}):t('goalSet'),body=[];
   if(k=='water'){const L=K=='wl',st=L?.25:1,by=n=>setV(K,Math.round(clamp((v||0)+n,0,99)*100)/100||null);if(G)info=t('of',{a:v||0,b:G});else if(v)info=num(v)+(L?' '+uT(K):' · '+info);body=[el('div',{className:'pad',html:glass()}),el('div',{className:'ctl'},btn('rd','−',()=>by(-st),{disabled:!v,'aria-label':t('less')}),btn('btn',t(L?'litre1':'glass1'),()=>by(st),{'data-k':'w+'}))];body[0].firstChild.onclick=()=>by(st);pour(body[0].firstChild,clamp((v||0)/(G||(L?2:8)),0,1))}
   if(k=='sleep'){body=[sleepDial(v),sleepTimes()]}
   if(k=='move')[info,body]=walkCard(info);
   if(k=='read'||k=='save'){const st=K=='rchap'?1:k=='read'?5:G?Math.max(1,Math.round(G/4)):50,u=k=='read'?uT(K):S.unit||'هزار تومان';body=[el('div',{className:'pad'+(k=='save'?' sv':'')},k=='read'?el('img',{className:'thing',src:IMG['o-books'],alt:''}):jar(clamp((v||0)/(G||200),0,1),()=>setV(K,(v||0)+st)),el('div',{className:'cnt'},num(v||0),el('small',{},u))),el('div',{className:'bar'},el('i',{style:`width:${G?clamp((v||0)/G,0,1)*100:0}%`})),el('div',{className:'ctl'},btn('rd','−',()=>setV(K,Math.max(0,(v||0)-st)||null),{disabled:!v,'aria-label':t('less')}),btn('btn','+ '+num(st),()=>setV(K,(v||0)+st),{'data-k':k+'+'}))]}
-  if(k=='mood')body=[el('div',{className:'pad'},el('img',{className:'thing',src:IMG['o-mood'+(v||3)],alt:'',style:v?'':'opacity:.55'}),el('div',{className:'word',style:'margin:.5rem'},v?t('m'+v):t('howMood'))),el('div',{className:'moods'},[1,2,3,4,5].map(m=>el('button',{type:'button','aria-label':t('m'+m),title:t('m'+m),'aria-pressed':v==m,onclick:()=>setV(k,v==m?null:m)},el('img',{src:IMG['o-mood'+m],alt:''}))))];
-  const c=el('section',{className:'g tr','aria-label':t(k)},el('h2',{},btn('',t(k),e=>{e.stopPropagation();pop=pop==k?null:k;draw()},{'aria-expanded':pop==k,'data-k':'h'+k}),el('span',{},k=='mood'?'':btn('gset'+(G?'':' no'),info,e=>{e.stopPropagation();pop=pop=='g'+k?null:'g'+k;draw()},{'aria-expanded':pop=='g'+k,'aria-label':t('goalOf',{x:t(k)})+': '+info,'data-k':'g'+k}))),...body);
+  const c=el('section',{className:'g tr','aria-label':t(k)},el('h2',{},btn('',t(k),e=>{e.stopPropagation();pop=pop==k?null:k;draw()},{'aria-expanded':pop==k,'data-k':'h'+k}),el('span',{},btn('gset'+(G?'':' no'),info,e=>{e.stopPropagation();pop=pop=='g'+k?null:'g'+k;draw()},{'aria-expanded':pop=='g'+k,'aria-label':t('goalOf',{x:t(k)})+': '+info,'data-k':'g'+k}))),...body);
   if(pop==k){c.append(el('div',{className:'pop',onclick:e=>e.stopPropagation()},CARDS.filter(x=>!S.tr.includes(x)).map(x=>btn('',t('show',{x:t(x)}),()=>{S.tr[j]=x;pop=null;const d=S.days[TD()];if(d)d.c=[...S.tr];save();draw()})),k=='save'&&el('div',{className:'gl'},el('span',{},t('unit')),el('input',{type:'text',value:S.unit||'هزار تومان','aria-label':t('unit'),oninput:e=>{S.unit=e.target.value;save()}}))))}
   if(pop=='g'+k)c.append(goalBox(k,G));
   return c;
