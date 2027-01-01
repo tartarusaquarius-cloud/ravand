@@ -434,7 +434,9 @@ const moonAge=d=>{const j=d/864e5+2440587.5;return(((j-2451550.1)/29.530588853)%
 const fix=o=>{o=Object.assign(FRESH(),o);if(!SKINS.includes(o.theme))o.theme='amber';if(o.mode!='light')o.mode='dark';o.me=o.me&&typeof o.me=='object'?o.me:{};if(!/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(o.me.pic||''))delete o.me.pic;
   if(o.cal=='g'){const m1=d=>{const[y,m]=parts(d);return iso(mk(y,m,1))},cur=TD().slice(0,8)+'01';o.todo.forEach(x=>{x.a=m1(!x.d&&x.a==cur?now():add(at(x.a),14))})}
   if(o.gy&&typeof o.gy=='object'){const y=o.gy.j,p=o.past[0];if(p?.c=='g'&&y==baseY()&&o.plan&&!o.plan.goals.length){o.plan.goals=p.goals;o.gd=p.gd;o.past.shift()}o.gy=y} // a 1 January is no new year here
-  o.past.forEach(p=>{if(p.c=='g')p.y-=621;delete p.c});delete o.lang;delete o.cal;return faAll(o)};
+  o.past.forEach(p=>{if(p.c=='g')p.y-=621;delete p.c});delete o.lang;delete o.cal;
+  for(const d of Object.values(o.days)){if(d?.z?.[0]==null||d.z[1]==null)continue;const n=slept(d.z);d.v=d.v||{};if(n==null)delete d.v.sleep;else d.v.sleep=n}
+  return faAll(o)};
 try{S=fix(S)}catch(e){S=FRESH()}
 
 /* ---------- plan and score ---------- */
@@ -459,11 +461,14 @@ const star=(i,n)=>{const A=ownT(i),q=day(i),o=A[n],x=[...topOf(i)];if(o.k!=null)
 const delT=(i,n)=>withUndo(t('gone'),()=>{const A=ownT(i),q=day(i),o=A[n];if(o.k!=null){const x=[...topOf(i)];x[o.k]='';q.x=x;q.t[o.k]=0}A.splice(n,1)});
 const GOAL=()=>({water:8,sleep:8,move:1,read:20,save:200,mood:1}),goalOf=k=>S.goal[k]||GOAL()[k];
 const trOf=i=>peek(i).c||S.tr;
-const frac=(i,k)=>{const v=peek(i).v?.[k];if(v==null)return 0;return k=='mood'||k=='sleep'?1:clamp(v/goalOf(k),0,1)};
+/* sleep: short of the goal counts in proportion; up to two hours over it is full, more than that takes points off */
+const frac=(i,k)=>{const v=peek(i).v?.[k],G=goalOf(k);if(v==null)return 0;return k=='mood'?1:k=='sleep'&&v>G+2?clamp(1-(v-G-2)/G,0,1):clamp(v/G,0,1)};
+/* hours between going to bed and waking up, both in minutes after midnight */
+function slept(z){if(z?.[0]==null||z[1]==null)return null;const n=(z[1]-z[0]+1440)%1440;return n?Math.round(n/60*100)/100:null}
 const score=i=>{const d=S.days[i];if(!d)return 0;let a=trOf(i).reduce((s,k)=>s+frac(i,k)*10,0);let w=30;const n=d.x?d.x.filter(Boolean).length:(d.n??topOf(i).filter(Boolean).length),k=(d.t||[]).filter((x,j)=>x&&(!d.x||d.x[j])).length;if(n){a+=Math.min(1,k/n)*40;w+=40}const h=plan().habits;if(h.length){a+=h.filter(x=>d.h?.[x[0]]).length/h.length*30;w+=30}a=Math.round(a/w*100);return d.r&&a>0?Math.max(a,60):a};
 const good=i=>score(i)>=50;
 const streak=()=>{let d=now(),n=0;if(!good(iso(d)))d=add(d,-1);while(good(iso(d))){n++;d=add(d,-1)}return n};
-const leftN=i=>{const d=peek(i),x=topOf(i);return trOf(i).filter(k=>frac(i,k)<1).length+x.filter((s,j)=>s&&!d.t?.[j]).length+plan().habits.filter(h=>!d.h?.[h[0]]).length+tasks(i).filter(o=>o.k==null&&!o.d).length};
+const leftN=i=>{const d=peek(i),x=topOf(i);return trOf(i).filter(k=>k=='sleep'?d.v?.sleep==null:frac(i,k)<1).length+x.filter((s,j)=>s&&!d.t?.[j]).length+plan().habits.filter(h=>!d.h?.[h[0]]).length+tasks(i).filter(o=>o.k==null&&!o.d).length};
 const whyT=()=>{const a=S.tr.map(k=>t(k));return t('why',{x:a.slice(0,-1).join('، ')+' و '+a[a.length-1]})}; // names the 3 cards the user has chosen
 const insight=()=>{const K=Object.keys(S.days).filter(k=>score(k)>0).sort().slice(-60);if(K.length<7)return whyT();const T={water:['wWater',v=>v>=goalOf('water')],sleep:['wSleep',v=>v>=7],move:['wMove',v=>v>0],read:['wRead',v=>v>0],save:['wSave',v=>v>0],mood:['wMood',v=>v>=4]};let best=.15,b=null;const G=K.filter(k=>score(k)>=65),B=K.filter(k=>score(k)<65);if(G.length<3||B.length<2)return whyT();for(const k in T){const r=A=>A.filter(i=>{const v=peek(i).v?.[k];return v!=null&&T[k][1](v)}).length/A.length;const x=r(G)-r(B);if(x>best&&r(G)>.6){best=x;b=k}}return b?t('whyIs',{x:t(T[b][0])}):whyT()};
 
@@ -560,12 +565,16 @@ function pour(g,to){lastW=to;setTimeout(()=>gSet(g,to),50)}
 /* The savings jar: w-j is the hand and the empty jar, w-c the pile of coins, which slides up inside the jar (w-k is its inside). lastC is the level shown last. */
 let lastC=0;const cTop=f=>f<=0?39:30*(1-f);
 function jar(to,add){const m=`url(${IMG['w-k']})`,g=el('div',{className:'jar',onclick:add,style:`--y:${cTop(lastC)}%`,html:`<img src="${IMG['w-j']}" alt="" draggable="false"><div style="-webkit-mask-image:${m};mask-image:${m}"><img src="${IMG['w-c']}" alt="" draggable="false"></div>`});lastC=to;setTimeout(()=>g.style.setProperty('--y',cTop(to)+'%'),50);return g}
-/* z = [went to bed, woke up] in minutes after midnight. Both known: the hours slept follow. This is the only way sleep is logged. */
+/* z = [went to bed, woke up] in minutes after midnight. Both known: the hours slept follow. This is the only way sleep is logged.
+   The drop-downs are read as they stand on the screen and stay in place; only the dials around them are redrawn, because a phone loses a choice when its drop-down is replaced. */
 function sleepTimes(){
-  const z=peek(TD()).z||[],two=n=>num(String(n).padStart(2,'0'));
-  const put=(i,m)=>{const q=day(TD()),had=q.z&&q.z[0]!=null&&q.z[1]!=null,a=q.z=[...(q.z||[null,null])];a[i]=m;const n=a[0]==null||a[1]==null?0:(a[1]-a[0]+1440)%1440;if(n)setV('sleep',Math.round(n/60*100)/100);else if(had)setV('sleep',null);else{save();draw()}};
-  const pick=(i,part,val,list)=>el('select',{'aria-label':t(i?'wokeAt':'sleptAt')+'، '+t(part),'data-k':'z'+i+part,onchange:e=>{const x=e.target.value,m=z[i]??0;put(i,x===''?null:part=='hourW'?+x*60+m%60:~~(m/60)*60+ +x)}},[...(val==null?['']:part=='hourW'?['']:[]),...list].map(x=>el('option',{value:x,selected:x===val},x===''?'––':two(x))));
-  return el('div',{className:'zz'},[0,1].map(i=>{const m=z[i],from=i?4:20;return el('div',{},el('span',{},t(i?'wokeAt':'sleptAt')),el('div',{className:'hm'},pick(i,'hourW',m==null?null:~~(m/60),[...Array(24)].map((_,k)=>(from+k)%24)),el('b',{},':'),pick(i,'minW',m==null?null:m%60,[...Array(12)].map((_,k)=>k*5))))}))}
+  const z=peek(TD()).z||[],two=n=>num(String(n).padStart(2,'0')),P=[];
+  const put=()=>{const q=day(TD());q.z=P.map(([h,m])=>{if(h.value==='')return null;if(m.value==='')m.value='0';return+h.value*60+ +m.value});
+    const n=slept(q.z);q.v=q.v||{};if(n==null)delete q.v.sleep;else q.v.sleep=n;q.c=[...S.tr];save();
+    box.closest('.tr').querySelector('.pad').replaceWith(sleepDial(q.v.sleep));const c=document.querySelector('.page.day>.col');c.querySelector('.dial').replaceWith(dial());c.querySelector('.foot b').textContent=num(streak());shell()};
+  const pick=(i,part,val,list)=>{const e=el('select',{'aria-label':t(i?'wokeAt':'sleptAt')+'، '+t(part),'data-k':'z'+i+part,onchange:put},['',...list].map(x=>el('option',{value:x},x===''?'––':two(x))));e.value=val==null?'':String(val);return e};
+  const box=el('div',{className:'zz'},[0,1].map(i=>{const m=z[i],from=i?4:20;P[i]=[pick(i,'hourW',m==null?null:~~(m/60),[...Array(24)].map((_,k)=>(from+k)%24)),pick(i,'minW',m==null?null:m%60,[...Array(12)].map((_,k)=>k*5))];return el('div',{},el('span',{},t(i?'wokeAt':'sleptAt')),el('div',{className:'hm'},P[i][0],el('b',{},':'),P[i][1]))}));
+  return box}
 function sleepDial(v){
   const lo=2,hi=12,A=h=>(-200+(h-lo)/(hi-lo)*220)*Math.PI/180,P=(h,r)=>[100+r*Math.cos(A(h)),92+r*Math.sin(A(h))].map(x=>x.toFixed(2)),arc=(a,b,r)=>`M${P(a,r)}A${r} ${r} 0 ${(b-a)/(hi-lo)*220>180?1:0} 1 ${P(b,r)}`;
   const h=v,w=el('div',{className:'dw',role:'img'}),s=h??7,c=clamp(s,lo,hi),f=clamp((s-2)/7,0,1),rx=(1-2*f)*52,mm=Math.round(s*60),time=`${~~(mm/60)}:${String(mm%60).padStart(2,'0')}`;
