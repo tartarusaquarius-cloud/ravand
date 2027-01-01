@@ -461,8 +461,8 @@ const star=(i,n)=>{const A=ownT(i),q=day(i),o=A[n],x=[...topOf(i)];if(o.k!=null)
 const delT=(i,n)=>withUndo(t('gone'),()=>{const A=ownT(i),q=day(i),o=A[n];if(o.k!=null){const x=[...topOf(i)];x[o.k]='';q.x=x;q.t[o.k]=0}A.splice(n,1)});
 const GOAL=()=>({water:8,sleep:8,move:1,read:20,save:200,mood:1}),goalOf=k=>S.goal[k]||GOAL()[k];
 const trOf=i=>peek(i).c||S.tr;
-/* sleep: short of the goal counts in proportion; up to two hours over it is full, more than that takes points off */
-const frac=(i,k)=>{const v=peek(i).v?.[k],G=goalOf(k);if(v==null)return 0;return k=='mood'?1:k=='sleep'&&v>G+2?clamp(1-(v-G-2)/G,0,1):clamp(v/G,0,1)};
+/* sleep: only the goal itself is full; each hour under or over it takes the same share off */
+const frac=(i,k)=>{const v=peek(i).v?.[k],G=goalOf(k);if(v==null)return 0;return k=='mood'?1:k=='sleep'?clamp(1-Math.abs(v-G)/G,0,1):clamp(v/G,0,1)};
 /* hours between going to bed and waking up, both in minutes after midnight */
 function slept(z){if(z?.[0]==null||z[1]==null)return null;const n=(z[1]-z[0]+1440)%1440;return n?Math.round(n/60*100)/100:null}
 const score=i=>{const d=S.days[i];if(!d)return 0;let a=trOf(i).reduce((s,k)=>s+frac(i,k)*10,0);let w=30;const n=d.x?d.x.filter(Boolean).length:(d.n??topOf(i).filter(Boolean).length),k=(d.t||[]).filter((x,j)=>x&&(!d.x||d.x[j])).length;if(n){a+=Math.min(1,k/n)*40;w+=40}const h=plan().habits;if(h.length){a+=h.filter(x=>d.h?.[x[0]]).length/h.length*30;w+=30}a=Math.round(a/w*100);return d.r&&a>0?Math.max(a,60):a};
